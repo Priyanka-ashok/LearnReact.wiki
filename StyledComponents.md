@@ -90,5 +90,42 @@ Installing styled components -- ``npm install --save styled-components``
   animation: ${rotate} 2s linear ease-in;
   `
 
-9) 
+9) Helper : createGlobalStyle, CSS: 
+   ```
+   createGlobalStyle:
+   A helper function to generate a special StyledComponent that handles global styles
+   In the case of createGlobalStyle, this limitation of being scoped to the local class is removed and things like 
+   CSS resets or base stylesheets can be applied
+
+    import {createGlobalStyle } from styled-components
+    const GlobalStyle = createGlobalStyle`
+    body {
+    box-sizing: "border-box";
+    }
+     `
+   CSS:
+   A helper function to generate CSS from a template literals with interpolations
+   Can be used when u need to insert a template literals(${}) or function interpolations
+   import {css} from styled-components
+   const size = styled.div`
+   margin : ${props=>props.select && css `margin:20px`};
+  `;
+   
+   KEYFRAMES:
+   A helper method to create keyframes for animations
+   import {keyframes} from syled-components;
+
+   const fadeIn = keyframes`
+    0% {
+    opacity: 0;
+    }
+   100% {
+    opacity: 1;
+    }
+   `
+  const FadeInButton = styled.button`
+  animation: 1s ${fadeIn} ease-out;
+  `
+  If you are composing style rule as a partial, make sure to use the `css` helper
+
 
