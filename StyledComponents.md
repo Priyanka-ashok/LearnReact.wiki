@@ -5,7 +5,7 @@ Installing styled components -- ``npm install --save styled-components``
 1) Styled-components use tagged template literals to style your components.
 
 2) Tile Components renders the 'h1' tag with styles
-    const Title = styled.h1`
+   ``` const Title = styled.h1`
     font-size: 1.5em;
   `;
 
