@@ -67,7 +67,6 @@ Installing styled components -- ``npm install --save styled-components``
    <Input placeholder="Enter the message" size="1rem">
  
 8) Animations : 
-
   ```
   CSS animations with @keyframes aren't scoped to a single component but you still don't want them to be global to 
   avoid name collisions.
@@ -88,29 +87,31 @@ Installing styled components -- ``npm install --save styled-components``
 
   const styles = css `
   animation: ${rotate} 2s linear ease-in;
-  `
-
-9) Helper : createGlobalStyle, CSS: 
+ 
+ ```
+9) Helper
    ```
-   createGlobalStyle:
+   CSS:
+   A helper function to generate CSS from a template literals with interpolations
+   Can be used when u need to insert a template literals(${}) or function interpolations 
+
+   CreateGlobalStyle:
+
    A helper function to generate a special StyledComponent that handles global styles
    In the case of createGlobalStyle, this limitation of being scoped to the local class is removed and things like 
    CSS resets or base stylesheets can be applied
 
-    import {createGlobalStyle } from styled-components
+   import {css} from styled-components
+   const size = styled.div`
+   margin : ${props=>props.select && css `margin:20px`};
+ 
+   import {createGlobalStyle } from styled-components
     const GlobalStyle = createGlobalStyle`
     body {
     box-sizing: "border-box";
     }
-     `
-   CSS:
-   A helper function to generate CSS from a template literals with interpolations
-   Can be used when u need to insert a template literals(${}) or function interpolations
-   import {css} from styled-components
-   const size = styled.div`
-   margin : ${props=>props.select && css `margin:20px`};
-  `;
-   
+
+  ```
    KEYFRAMES:
    A helper method to create keyframes for animations
    import {keyframes} from syled-components;
