@@ -12,7 +12,7 @@ Installing styled components -- `****npm install --save styled-components`
 3) Based on Props: 
    You can style the components based on its Props
    
-   color : ${props=>props.select ? "pink" : "red"}
+   ```color : ${props=>props.select ? "pink" : "red"}
    <Button select>ClickME</Button>
    
    ===> select is the prop passed to the components; which selects the color based on conditional rendering
