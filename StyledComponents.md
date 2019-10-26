@@ -1,11 +1,15 @@
 ## INSTALLATION : 
 Installing styled components -- ``npm install --save styled-components``
 
-## GETING STARTED :
+## GETING STARTED 👍 
+   Its a way of enhancing the CSS for styling the react Components.
+   Automatic Critical CSS 
+   It keeps a track on which components are rendered on the page and injects the styles 
+
 1) Styled-components use tagged template literals to style your components.
 
 2) Tile Components renders the 'h1' tag with styles
-   ``` const Title = styled.h1`
+   const Title = styled.h1`
     font-size: 1.5em;
   `;
 
@@ -16,4 +20,75 @@ Installing styled components -- ``npm install --save styled-components``
    <Button select>ClickME</Button>
    
    ===> select is the prop passed to the components; which selects the color based on conditional rendering
+
+4) Extending Styles using` Styled()` constructor
+   ```
+   ==> When u need to inherit the styles from another component it can be done using styled() color is common to 
+    both the components
+
+   const override = styled.div`color:red`;
+
+   const button1 = styled(override)``;
+
+   const button2 = styled(override)``;
+
+5) Passed Props : 
+
+6) PseudoElements, PseudoSelectors, and Nesting : 
+   ```
+   PseudoElements and selectors are directly attached to the component 
+   :: before, :hover
+   &:before
+   & ~ &
+   & + & 
+   If you put selectors in without the ampersand, they will refer to children of the component.
+   So, ampersand can be used to increase the specificity of rules on the component
    
+7) Attaching additional props: 
+   ```
+   1) To avoid extra wrapper pass a prop to the rendered component
+   2) attrs constructor (attribute) to attach additional attribute to component
+   3) Can attach `static-props` and `dynamic-props` to the component
+   
+   
+   Const Input = styled.input.attrs (props =>({
+
+   // define the static props
+   type= "password"
+
+   // define the dynamic props
+   size : props.size || "2rem")}) `color: red;
+
+   // Using the dynamically computed prop using a template literals
+   margin:${props=>props.size}`;
+
+   <Input placeholder="Type your password">
+
+   <Input placeholder="Enter the message" size="1rem">
+ 
+8) Animations : 
+
+  ```
+  CSS animations with @keyframes aren't scoped to a single component but you still don't want them to be global to 
+  avoid name collisions.
+  Export a keyframe which will generate a unique instance which can be used throughout.
+
+  const rotate = keyframes` 
+  from {
+  transform: rotate(0deg);
+  }
+  to {
+  transform: rotate(0deg);
+  }
+  const Rotate = styled.div`
+  animation: ${rotate} 2s linear ease-in;
+  `;
+  <Rotate></Rotate>
+  Make sure all style fragments are using CSS helper 
+
+  const styles = css `
+  animation: ${rotate} 2s linear ease-in;
+  `
+
+9) 
+
